@@ -55,8 +55,8 @@
 
   <section id="intro">
     <h2>功能介绍</h2>
-    <p>NameComb（中文名「名梳」）是一款 Mac 上的批量重命名工具。把文件或文件夹加入列表，选择一条规则，列表会立刻显示每个文件改名后的样子，确认无误后再统一执行。</p>
-    <figure><img src="images/main-window.jpg" alt="NameComb 主界面：上方是规则设置，下方是预览列表" loading="lazy"><figcaption>NameComb 主界面：上方是规则设置，下方是预览列表</figcaption></figure>
+    <p>NameComb（中文名「名梳」）是一款 Mac 上的批量重命名工具。把文件或文件夹加入列表，再添加一条或多条规则组成「规则链」，列表会立刻显示每个文件改名后的样子，并标出新名称中改动过的部分。确认无误后再统一执行。</p>
+    <figure><img src="images/main-window.jpg" alt="NameComb 主界面：上方是规则链，下方是预览列表，新名称中改动的部分以浅黄色标出" loading="lazy"><figcaption>NameComb 主界面：上方是规则链，下方是预览列表，新名称中改动的部分以浅黄色标出</figcaption></figure>
 
     <p>添加文件的方式很灵活，文件和文件夹都可以处理：</p>
     <ul>
@@ -65,17 +65,20 @@
       <li><strong>可以逐级处理子目录</strong>：勾选「加载子目录文件」后，文件夹里面所有层级的子文件夹都会被读取，其中的文件一起加入列表。</li>
     </ul>
 
-    <p>它提供 8 种规则，覆盖日常整理文件时最常见的需求：</p>
+    <p>它提供 11 种规则，覆盖日常整理文件时最常见的需求：</p>
     <table>
       <tr><th>规则</th><th>用途</th></tr>
-      <tr><td>排序编号</td><td>按顺序给文件编号，例如 <code>照片-001.jpg</code></td></tr>
-      <tr><td>日期命名</td><td>用文件的创建或修改时间命名，例如 <code>20261210_143025.jpg</code></td></tr>
-      <tr><td>加减前后缀</td><td>在名称前后添加文字，或删除开头、结尾的若干字符</td></tr>
-      <tr><td>匹配替换</td><td>把名称中的某些文字替换成别的文字</td></tr>
-      <tr><td>字母大小写</td><td>把英文字母转成大写、小写或首字母大写</td></tr>
-      <tr><td>字符清理</td><td>去掉空格、数字、表情符号等不需要的字符</td></tr>
-      <tr><td>更改后缀</td><td>统一修改文件的扩展名</td></tr>
-      <tr><td>查找与筛选</td><td>按名称或类型挑选文件，再统一移动、拷贝或删除</td></tr>
+      <tr><td>查找与筛选</td><td>按名称、类型或目录挑选文件，再统一移动、拷贝或删除。支持正则表达式。</td></tr>
+      <tr><td>匹配替换</td><td>把名称中的某些文字替换成别的文字。支持正则表达式、多条替换规则和从表格导入。</td></tr>
+      <tr><td>加减前后缀</td><td>在名称前后添加文字，或删除开头、结尾的若干字符。</td></tr>
+      <tr><td>字母大小写</td><td>把英文字母转成大写、小写或首字母大写。</td></tr>
+      <tr><td>字符清理</td><td>去掉空格、数字、表情符号等不需要的字符。</td></tr>
+      <tr><td>指定位置插入</td><td>在名称的指定位置插入文字。</td></tr>
+      <tr><td>指定区间替换</td><td>把名称中指定位置之间的字符替换成别的文字。</td></tr>
+      <tr><td>日期命名</td><td>用文件的创建时间、修改时间或拍摄时间命名，例如 <code>20261210_143025.jpg</code>。</td></tr>
+      <tr><td>排序编号</td><td>按顺序给文件编号，例如 <code>照片-001.jpg</code>。</td></tr>
+      <tr><td>EXIF 信息命名</td><td>用照片的拍摄时间、相机型号等拍摄信息命名，例如 <code>20261210_093025_iPhone 15.heic</code>。</td></tr>
+      <tr><td>更改文件名后缀</td><td>统一修改文件的扩展名。</td></tr>
     </table>
     <p>除改名之外，你还可以把选中的文件移到废纸篓、移动到别的文件夹，或者拷贝一份到别的文件夹。</p>
   </section>
@@ -83,15 +86,17 @@
   <section id="highlights">
     <h2>特点</h2>
     <div class="cards">
-      <div class="card"><strong>先预览，后执行</strong><p>列表中同时显示当前名称、新名称和状态，改动一目了然，点「开始重命名」之前不会动任何文件。</p></div>
-      <div class="card"><strong>可以撤销</strong><p>重命名完成后可以一键撤销，把文件恢复成改名前的名称。</p></div>
+      <div class="card"><strong>先预览，后执行</strong><p>列表中同时显示当前名称、新名称和状态，新名称里改动过的部分用浅黄色标出。点「开始重命名」之前不会动任何文件。</p></div>
+      <div class="card"><strong>多条规则组合使用</strong><p>最多把 3 条规则串成一条规则链，从上到下依次执行，例如先替换文字、再加前缀。拖动规则卡片即可调整顺序。</p></div>
+      <div class="card"><strong>可以连续撤销</strong><p>每次重命名都会留下记录，可以一步一步撤销，直到恢复为最初的名称。</p></div>
+      <div class="card"><strong>按拍摄信息命名</strong><p>读取照片的拍摄时间、相机型号、光圈、快门等信息，用于整体命名，也可以插入到前缀、后缀等文字中。</p></div>
       <div class="card"><strong>重名自动提醒</strong><p>两个文件改名后名称相同，或新名称已被别的文件占用时，列表会标出冲突的文件，这些文件不会被改动。</p></div>
       <div class="card"><strong>从表格导入规则</strong><p>需要替换的内容很多时，可以在 Excel 或 CSV 表格里整理好，一次性导入。</p></div>
       <div class="card"><strong>不联网，注重隐私</strong><p>应用不连接网络，文件只在你自己的电脑上处理。详见<a href="privacy.html">隐私政策</a>。</p></div>
-      <div class="card"><strong>三种语言，浅色与深色</strong><p>界面支持简体中文、繁体中文和 English。外观可以跟随系统，也可以固定为浅色模式或深色模式。</p></div>
+      <div class="card"><strong>简体中文、English，浅色与深色</strong><p>界面支持简体中文和 English。外观可以跟随系统，也可以固定为浅色模式或深色模式。</p></div>
     </div>
-    <p>在菜单栏点击「NameComb › 设置…」（快捷键 <code>Command + ,</code>）即可切换语言和外观，修改后立即生效，不用重新打开应用。</p>
-    <figure><img src="images/dark-mode.jpg" alt="深色模式下的 NameComb 界面" loading="lazy"><figcaption>深色模式下的界面</figcaption></figure>
+    <p>在菜单栏点击「NameComb › 设置…」（快捷键 <code>Command + ,</code>）可以切换语言和外观，修改后立即生效，不用重新打开应用。</p>
+    <figure><img src="images/light-mode.jpg" alt="浅色模式下的 NameComb 界面" loading="lazy"><figcaption>浅色模式下的界面</figcaption></figure>
     <p>系统要求：macOS 14 或更新版本，配备 Apple 芯片的 Mac。</p>
   </section>
 
@@ -99,16 +104,13 @@
     <h2>快速上手</h2>
     <ol>
       <li><strong>添加文件</strong>：点击左上角的「添加文件…」，选择文件或文件夹。也可以把文件或文件夹拖进窗口上方的虚线框。可以分多次添加。</li>
-      <li><strong>选择规则</strong>：点击右上角的规则下拉框，选择一种规则并填写设置。列表里的新名称会随着你的设置即时更新。</li>
-      <li><strong>检查预览</strong>：在「预览」列表中查看新名称，状态为「就绪」的文件会被处理。</li>
+      <li><strong>添加规则</strong>：点击右上角的「添加规则」，选择一种规则并填写设置。需要时可以继续添加，组成规则链。列表里的新名称会随着你的设置即时更新。</li>
+      <li><strong>检查预览</strong>：在「预览」列表中查看新名称和状态，状态为「就绪」的文件会被处理。文件较多时，可以按状态筛选，或双击列标题排序。</li>
       <li><strong>执行</strong>：点击右下角的「开始重命名」。完成后如需恢复，点击「撤销重命名」。</li>
     </ol>
-    <p>添加文件可以分多次进行。例如先添加「下载」文件夹，再从别处补充几个文件，它们会一起出现在同一个列表里。列表底部的状态栏会显示当前共有多少个文件夹和文件。</p>
-    <figure><img src="images/step-add-files.jpg" alt="添加文件：点击「添加文件…」，或把文件拖进虚线框；右侧的规则下拉框用于选择规则" loading="lazy"><figcaption>添加文件：点击「添加文件…」，或把文件拖进虚线框；右侧的规则下拉框用于选择规则</figcaption></figure>
-
 
     <h3>子文件夹的读取范围</h3>
-    <p>添加一个文件夹时，它里面的子文件夹要不要读取、要不要改名，由「添加文件…」右边的两个选项决定：</p>
+    <p>添加一个文件夹时，它里面的子文件夹要不要读取、要不要改名，由「添加文件…」下方的两个选项决定：</p>
     <table>
       <tr><th>选项</th><th>作用</th></tr>
       <tr><td>加载子目录文件</td><td>逐级读取文件夹下所有子文件夹中的文件。不勾选时只读取文件夹直接包含的文件。</td></tr>
@@ -124,67 +126,52 @@
     </table>
     <p>这两个选项在添加文件之后仍然可以随时勾选或取消，列表会按新的范围重新读取。</p>
     <p>注意：你添加的那个文件夹本身不会出现在列表里，出现在列表里的是它里面的内容。想给几个文件夹改名，可以添加它们的上一级文件夹，再勾选「改名对目录生效」。隐藏的文件和文件夹不会被读取。</p>
-    <p>「清空文件」按钮用于移除列表中的全部内容，不影响硬盘上的文件。</p>
+    <p>「清空文件」按钮用于移除列表中的全部内容，不影响硬盘上的文件。「重新加载」会重新读取已添加的文件和文件夹。</p>
 
     <h3>预览列表</h3>
-    <p>列表显示当前名称、新名称、状态、大小、创建时间和修改时间。双击某一列的标题可以按这一列排序：第一次双击为升序，第二次为降序，第三次恢复默认顺序。</p>
-    <figure><img src="images/preview-list.jpg" alt="预览列表：新名称随规则设置即时更新，「就绪」的文件会被处理" loading="lazy"><figcaption>预览列表：新名称随规则设置即时更新，「就绪」的文件会被处理</figcaption></figure>
-
+    <p>列表显示当前名称、新名称、状态、大小、创建时间和修改时间。</p>
+    <ul>
+      <li><strong>改动高亮</strong>：新名称中与当前名称不同的部分用浅黄色底色标出，一眼就能看出规则改了哪里。</li>
+      <li><strong>按状态筛选</strong>：点击「预览」右侧的下拉框，可以只显示「就绪」「冲突」「未匹配筛选」或「无变化」的文件。筛选只影响列表显示，开始重命名等操作仍针对全部文件。</li>
+      <li><strong>排序</strong>：双击某一列的标题可以按这一列排序：第一次双击为升序，第二次为降序，第三次恢复默认顺序。</li>
+    </ul>
+    <figure><img src="images/preview-list.jpg" alt="预览列表：按状态筛选，新名称中改动的部分以浅黄色标出" loading="lazy"><figcaption>预览列表：按状态筛选，新名称中改动的部分以浅黄色标出</figcaption></figure>
   </section>
 
   <section id="rules">
     <h2>规则详解</h2>
-    <p>一次使用一条规则。在规则下拉框里选择别的规则，会替换掉当前规则。点击规则卡片右上角的垃圾桶图标可以删除当前规则。</p>
-    <p>所有规则都只修改文件名，不修改后缀（「更改后缀」规则除外），也不改变文件的内容。</p>
+    <p>点击「添加规则」下拉框，每选择一种规则，就在规则链的末尾添加一条规则卡片。规则链最多 3 条，从上到下依次执行：上一条规则的结果，就是下一条规则的输入。</p>
+    <ul>
+      <li>按住规则卡片左侧的手柄上下拖动，可以调整规则的执行顺序。</li>
+      <li>点击规则卡片右侧的垃圾桶图标可以删除这条规则。</li>
+      <li>拖动规则区底边可以调整规则区的高度，双击底边在最高和最矮之间切换。规则较多时，在规则区内滚动查看。</li>
+    </ul>
+    <p>有两类规则在数量上有限制：「排序编号」「日期命名」「EXIF 信息命名」合计最多添加一条，并且固定排在规则链最前面；「更改文件名后缀」最多添加一条。</p>
+    <p>除「更改文件名后缀」外，所有规则都只修改文件名，不修改后缀。任何规则都不会改变文件的内容。</p>
 
-    <h3>排序编号</h3>
-    <p>给每个文件一个编号，新名称由前缀、编号和后缀拼成，原来的名称不再保留。</p>
+    <h3>查找与筛选</h3>
+    <p>这条规则不修改名称，它的作用是从列表中挑选文件。被选中的文件状态为「就绪」，之后可以对它们执行移动、拷贝或删除。</p>
     <table>
       <tr><th>设置项</th><th>说明</th></tr>
-      <tr><td>前缀、后缀</td><td>放在编号前后的文字，可以留空。</td></tr>
-      <tr><td>起始</td><td>第一个文件的编号，默认从 1 开始。</td></tr>
-      <tr><td>位数</td><td>编号占几位，不足时在前面补 0，可在 1 到 10 位之间选择，默认 3 位。</td></tr>
-      <tr><td>排序依据</td><td>决定哪个文件排第一。可以按名称、大小、创建时间、修改时间来排，每种可选升序或降序，也可以添加多个排序依据逐级比较。不设置时按列表当前的顺序编号。</td></tr>
+      <tr><td>名称匹配</td><td>只保留名称中包含这段文字的文件。查找时不包含后缀。</td></tr>
+      <tr><td>区分大小写</td><td>勾选后，名称必须与填写内容的大小写完全一致才算匹配。</td></tr>
+      <tr><td>正则表达式</td><td>勾选后，「名称匹配」中填写的是正则表达式。「常用示例」菜单提供了一些现成的写法，选中后会自动填入，你可以在此基础上修改。</td></tr>
+      <tr><td>文件类型</td><td>勾选要保留的文件类型。一个都不勾选时，不按类型筛选。列表中有文件夹时，这里还会出现「目录」选项。</td></tr>
+      <tr><td>规则反置</td><td>勾选后结果相反：原本不匹配的文件变为「就绪」，匹配的文件不再保留。</td></tr>
     </table>
-    <div class="example"><span>例：</span>前缀填「照片-」，起始为 1，位数为 3，按修改时间升序，得到 <code>照片-001.jpg</code>、<code>照片-002.jpg</code>、<code>照片-003.jpg</code>。</div>
-    <figure><img src="images/rule-numbering.jpg" alt="排序编号：前缀「IMG-」、后缀「-照片」，按大小降序编号" loading="lazy"><figcaption>排序编号：前缀「IMG-」、后缀「-照片」，按大小降序编号</figcaption></figure>
-
-
-    <h3>日期命名</h3>
-    <p>用文件自身的时间作为新名称，原来的名称不再保留。</p>
-    <table>
-      <tr><th>设置项</th><th>说明</th></tr>
-      <tr><td>时间来源</td><td>使用文件的创建时间或修改时间。</td></tr>
-      <tr><td>日期格式</td><td>从 6 种常用格式中选择，也可以自己填写。</td></tr>
-    </table>
-    <p>自定义格式时，用 <code>yyyy</code> 表示年、<code>MM</code> 表示月、<code>dd</code> 表示日、<code>HH</code> 表示时、<code>mm</code> 表示分、<code>ss</code> 表示秒，其它文字原样保留。格式中不能使用 <code>/</code> 和 <code>:</code>。</p>
-    <div class="example"><span>例：</span>选择格式 <code>yyyyMMdd_HHmmss</code>，得到 <code>20261210_143025.jpg</code>。</div>
-    <figure><img src="images/rule-date.jpg" alt="日期命名：按创建时间命名，格式为 yyyyMMdd-HHmmss；时间相同的文件依次加上 -1、-2" loading="lazy"><figcaption>日期命名：按创建时间命名，格式为 yyyyMMdd-HHmmss；时间相同的文件依次加上 -1、-2</figcaption></figure>
-
-
-    <h3>加减前后缀</h3>
-    <p>在名称的开头或结尾添加文字，或者删除开头、结尾的若干字符。填写删除数量时，先执行删除，再添加前缀和后缀。</p>
-    <table>
-      <tr><th>设置项</th><th>说明</th></tr>
-      <tr><td>添加前缀、添加后缀</td><td>要添加的文字，可以留空。</td></tr>
-      <tr><td>删除前 n 个字符</td><td>去掉名称开头的 n 个字符。</td></tr>
-      <tr><td>删除后 n 个字符</td><td>去掉名称结尾的 n 个字符。</td></tr>
-    </table>
-    <div class="example"><span>例：</span>名称为 <code>IMG_北京之旅.jpg</code>，设置「删除前 4 个字符」并添加前缀「旅行-」，得到 <code>旅行-北京之旅.jpg</code>。</div>
-    <figure><img src="images/rule-prefixsuffix.jpg" alt="加减前后缀：删除开头 5 个字符，再加前缀「文档-」" loading="lazy"><figcaption>加减前后缀：删除开头 5 个字符，再加前缀「文档-」</figcaption></figure>
-
+    <p>「名称匹配」和「文件类型」同时设置时，两个条件都要满足才会被选中。两者都留空时，这条规则不生效。</p>
+    <div class="example"><span>例：</span>想整理 2025 年的照片。勾选类型 <code>jpg</code>，「名称匹配」填写 <code>2025</code>，列表中名称含 2025 的 jpg 文件变为「就绪」，然后点击「移动就绪」，把它们移到专门的文件夹。</div>
 
     <h3>匹配替换</h3>
     <p>把名称中出现的某些文字替换成别的文字。替换的是名称中所有出现的位置，后缀不受影响。</p>
     <ol>
       <li>在第一个输入框填写要查找的内容，在第二个输入框填写替换后的内容。</li>
-      <li>输入的内容立即生效。点击「添加」可以把它存为一条小规则，最多保存 6 条，方便搭配使用。查找内容相同的两条小规则，后添加的会覆盖先添加的。</li>
+      <li>输入的内容立即生效。点击「添加」可以把它存为一条小规则，最多保存 6 条。小规则按添加的顺序依次执行；查找内容相同的两条小规则，后添加的会覆盖先添加的。</li>
       <li>要删除某些文字，把替换内容留空。</li>
       <li>默认区分大小写，不希望区分时取消勾选「区分大小写」。</li>
     </ol>
-    <div class="example"><span>例：</span>查找「IMG」并替换为「照片」，<code>IMG_001.jpg</code> 变为 <code>照片_001.jpg</code>。</div>
-    <figure><img src="images/rule-replace.jpg" alt="匹配替换：已添加的小规则显示在输入框下方，新名称即时更新" loading="lazy"><figcaption>匹配替换：已添加的小规则显示在输入框下方，新名称即时更新</figcaption></figure>
-
+    <p>勾选「正则表达式」后，查找内容按正则表达式理解，替换内容中可以用 <code>$1</code>、<code>$2</code> 引用表达式里的分组。表达式写得不对时，这一条小规则不生效。「常用示例」菜单提供了一些现成的写法。</p>
+    <div class="example"><span>例：</span>查找 <code>^(IMG)(.*)(副本)$</code> 并替换为 <code>$3$2$1</code>，<code>IMG_001副本.jpg</code> 变为 <code>副本_001IMG.jpg</code>。</div>
 
     <h4>从表格导入</h4>
     <p>需要替换的内容很多时，可以把它们整理在表格里，一次导入：</p>
@@ -195,11 +182,20 @@
     </ol>
     <p>导入后，卡片上会显示导入了几条规则、其中几条无效。点击「清空导入规则」可以取消导入的内容。</p>
 
+    <h3>加减前后缀</h3>
+    <p>在名称的开头或结尾添加文字，或者删除开头、结尾的若干字符。填写删除数量时，先执行删除，再添加前缀和后缀。</p>
+    <table>
+      <tr><th>设置项</th><th>说明</th></tr>
+      <tr><td>添加前缀、添加后缀</td><td>要添加的文字，可以留空。</td></tr>
+      <tr><td>删除前 n 个字符</td><td>去掉名称开头的 n 个字符。</td></tr>
+      <tr><td>删除后 n 个字符</td><td>去掉名称结尾的 n 个字符。</td></tr>
+    </table>
+    <p>前缀和后缀中可以使用照片的拍摄信息：点击输入框右侧的「添加EXIF信息」下拉框，选择一项，对应的占位符就会加到文字末尾，改名时换成照片的拍摄时间、相机型号等信息。</p>
+    <div class="example"><span>例：</span>名称为 <code>IMG_北京之旅.jpg</code>，设置「删除前 4 个字符」并添加前缀「旅行-」，得到 <code>旅行-北京之旅.jpg</code>。</div>
+
     <h3>字母大小写</h3>
     <p>对名称中的英文字母进行转换，有四种方式：全部小写、全部大写、每个词首字母大写、首字母大写。</p>
     <div class="example"><span>例：</span><code>my holiday photo.jpg</code> 选择「每个词首字母大写」后，变为 <code>My Holiday Photo.jpg</code>。</div>
-    <figure><img src="images/rule-case.jpg" alt="字母大小写：选择「每个词首字母大写」" loading="lazy"><figcaption>字母大小写：选择「每个词首字母大写」</figcaption></figure>
-
 
     <h3>字符清理</h3>
     <p>勾选需要清理的项目，可以同时勾选多项：</p>
@@ -218,30 +214,65 @@
       <tr><td>去汉字</td><td>删除名称中的全部汉字，中文标点保留。</td></tr>
       <tr><td>去标点符号</td><td>删除名称中的全部标点符号。</td></tr>
     </table>
-    <figure><img src="images/rule-cleanup.jpg" alt="字符清理：同时勾选「去表情符号」和「去标点符号」" loading="lazy"><figcaption>字符清理：同时勾选「去表情符号」和「去标点符号」</figcaption></figure>
 
+    <h3>指定位置插入</h3>
+    <p>在名称的指定位置插入一段文字。位置从 0 开始计数：0 表示插到名称最前面，等于名称长度时插到最后面。位置超出名称长度的文件保持不变。</p>
+    <div class="example"><span>例：</span>名称为 <code>报告2026.docx</code>，位置填 2，插入「-终版-」，得到 <code>报告-终版-2026.docx</code>。插入的文字同样可以通过「添加EXIF信息」使用拍摄信息。</div>
 
-    <h3>更改后缀</h3>
+    <h3>指定区间替换</h3>
+    <p>把名称中从起始位置到结束位置之前的字符，换成你填写的文字。位置从 0 开始计数，结束位置不包含在内。替换内容留空表示删除这一段。结束位置不大于起始位置时设置无效，名称长度不足结束位置的文件保持不变。</p>
+    <div class="example"><span>例：</span>名称为 <code>IMG_001.jpg</code>，起始位置填 0，结束位置填 4，替换为「照片」，得到 <code>照片001.jpg</code>。</div>
+
+    <h3>日期命名</h3>
+    <p>用文件自身的时间作为新名称，原来的名称不再保留。</p>
+    <table>
+      <tr><th>设置项</th><th>说明</th></tr>
+      <tr><td>时间来源</td><td>使用文件的创建时间、修改时间或拍摄时间。选择「拍摄时间」时，没有拍摄信息的文件改用修改时间。</td></tr>
+      <tr><td>日期格式</td><td>从 6 种常用格式中选择，也可以自己填写。</td></tr>
+    </table>
+    <p>自定义格式时，用 <code>yyyy</code> 表示年、<code>MM</code> 表示月、<code>dd</code> 表示日、<code>HH</code> 表示时、<code>mm</code> 表示分、<code>ss</code> 表示秒，其它文字原样保留。格式中不能使用 <code>/</code> 和 <code>:</code>。</p>
+    <div class="example"><span>例：</span>选择格式 <code>yyyyMMdd_HHmmss</code>，得到 <code>20261210_143025.jpg</code>。</div>
+
+    <h3>排序编号</h3>
+    <p>给每个文件一个编号，新名称由前缀、编号和后缀拼成，原来的名称不再保留。</p>
+    <table>
+      <tr><th>设置项</th><th>说明</th></tr>
+      <tr><td>前缀、后缀</td><td>放在编号前后的文字，可以留空，也可以通过「添加EXIF信息」使用拍摄信息。</td></tr>
+      <tr><td>起始</td><td>第一个文件的编号，默认从 1 开始。</td></tr>
+      <tr><td>位数</td><td>编号占几位，不足时在前面补 0，可在 1 到 10 位之间选择，默认 3 位。</td></tr>
+      <tr><td>排序依据</td><td>决定哪个文件排第一。可以按名称、大小、创建时间、修改时间、拍摄时间、像素尺寸来排，每种可选正序或倒序，也可以添加多个排序依据逐级比较。不设置时按列表当前的顺序编号。</td></tr>
+    </table>
+    <div class="example"><span>例：</span>前缀填「照片-」，起始为 1，位数为 3，按拍摄时间正序，得到 <code>照片-001.jpg</code>、<code>照片-002.jpg</code>、<code>照片-003.jpg</code>。</div>
+
+    <h3>EXIF 信息命名</h3>
+    <p>读取照片的拍摄信息，按「名称模板」生成新名称，原来的名称不再保留。适合给相机、手机拍出的照片统一命名。</p>
+    <p>模板由普通文字和占位符组成。点击模板右侧的「添加信息」下拉框，可以把占位符加到模板末尾；模板中的文字可以自由修改。可用的占位符如下：</p>
+    <table>
+      <tr><th>占位符</th><th>内容</th></tr>
+      <tr><td><code>{Date}</code></td><td>拍摄时间，格式在「日期格式」中选择或自定义。</td></tr>
+      <tr><td><code>{Make}</code></td><td>相机品牌</td></tr>
+      <tr><td><code>{Model}</code></td><td>相机型号</td></tr>
+      <tr><td><code>{Lens}</code></td><td>镜头型号</td></tr>
+      <tr><td><code>{FocalLength}</code></td><td>焦距</td></tr>
+      <tr><td><code>{Aperture}</code></td><td>光圈</td></tr>
+      <tr><td><code>{Shutter}</code></td><td>快门</td></tr>
+      <tr><td><code>{ISO}</code></td><td>ISO</td></tr>
+      <tr><td><code>{Pixels}</code></td><td>像素尺寸</td></tr>
+      <tr><td><code>{Name}</code></td><td>原文件名</td></tr>
+    </table>
+    <div class="example"><span>例：</span>模板为默认的 <code>{Date}_{Model}</code>，日期格式为 <code>yyyyMMdd_HHmmss</code>，一张 iPhone 15 拍摄的照片变为 <code>20261210_093025_iPhone 15.heic</code>。</div>
+    <p>注意：</p>
+    <ul>
+      <li>没有拍摄信息的文件保持原名，状态显示为「缺少拍摄信息」。</li>
+      <li>拍摄信息中有 <code>/</code> 和 <code>:</code> 时会换成 <code>-</code>。模板里不认识的 <code>{…}</code> 会原样保留。</li>
+      <li>模板为空，或日期格式中使用了 <code>/</code> 和 <code>:</code> 时，这条规则无效。</li>
+    </ul>
+    <figure><img src="images/rule-exif.jpg" alt="EXIF 信息命名：模板 {Date}_{Model}，照片按拍摄时间和相机型号命名，没有拍摄信息的文件显示「缺少拍摄信息」" loading="lazy"><figcaption>EXIF 信息命名：模板 {Date}_{Model}，没有拍摄信息的文件显示「缺少拍摄信息」</figcaption></figure>
+
+    <h3>更改文件名后缀</h3>
     <p>把列表中文件的后缀统一换成你填写的后缀。开头的点写不写都可以，例如填 <code>jpg</code> 或 <code>.jpg</code> 效果相同。留空表示删除后缀。原来没有后缀的文件会直接加上这个后缀。</p>
     <div class="example"><span>例：</span>填写 <code>jpeg</code>，<code>照片.jpg</code> 变为 <code>照片.jpeg</code>。</div>
     <p>注意：这个规则只改后缀，不会转换文件格式。列表中的文件夹没有后缀，不受这条规则影响。</p>
-    <figure><img src="images/rule-extension.jpg" alt="更改后缀：填写 md，所有文件的后缀改为 .md，没有后缀的文件也会加上" loading="lazy"><figcaption>更改后缀：填写 md，所有文件的后缀改为 .md，没有后缀的文件也会加上</figcaption></figure>
-
-
-    <h3>查找与筛选</h3>
-    <p>这条规则不修改名称，它的作用是从列表中挑选文件。被选中的文件状态为「就绪」，之后可以对它们执行移动、拷贝或删除。</p>
-    <table>
-      <tr><th>设置项</th><th>说明</th></tr>
-      <tr><td>名称匹配</td><td>只保留名称中包含这段文字的文件。查找时不包含后缀。</td></tr>
-      <tr><td>区分大小写</td><td>勾选后，名称必须与填写内容的大小写完全一致才算匹配。</td></tr>
-      <tr><td>正则表达式</td><td>勾选后，「名称匹配」中填写的是正则表达式。「常用示例」菜单提供了一些现成的写法，选中后会自动填入，你可以在此基础上修改。</td></tr>
-      <tr><td>文件类型</td><td>勾选要保留的文件类型。一个都不勾选时，不按类型筛选。列表中有文件夹时，这里还会出现「目录」选项。</td></tr>
-      <tr><td>规则反置</td><td>勾选后结果相反：原本不匹配的文件变为「就绪」，匹配的文件不再保留。</td></tr>
-    </table>
-    <p>「名称匹配」和「文件类型」同时设置时，两个条件都要满足才会被选中。两者都留空时，这条规则不生效。</p>
-    <div class="example"><span>例：</span>想整理 2025 年的照片。勾选类型 <code>jpg</code>，「名称匹配」填写 <code>2025</code>，列表中名称含 2025 的 jpg 文件变为「就绪」，然后点击「移动就绪」，把它们移到专门的文件夹。</div>
-    <figure><img src="images/rule-filter.jpg" alt="查找与筛选：「名称匹配」填写 a，名称中含有 a 的文件为「就绪」，其余为「未匹配筛选」" loading="lazy"><figcaption>查找与筛选：「名称匹配」填写 a，名称中含有 a 的文件为「就绪」，其余为「未匹配筛选」</figcaption></figure>
-
   </section>
 
   <section id="status">
@@ -254,13 +285,12 @@
       <tr><td>未匹配筛选</td><td>没有通过「查找与筛选」规则，不会被任何操作处理。</td></tr>
       <tr><td>与其他结果重名</td><td>有两个或更多文件改名后的名称相同。请调整规则，或者先处理其中的一部分。</td></tr>
       <tr><td>目标已存在</td><td>新名称已经被同一文件夹里的其它文件占用。</td></tr>
+      <tr><td>缺少拍摄信息</td><td>规则用到了照片的拍摄信息，而这个文件没有拍摄信息。文件保持原名。</td></tr>
       <tr><td>无效</td><td>规则设置有问题，例如新名称为空，或填写的后缀、日期格式不可用。</td></tr>
       <tr><td>包含非法字符</td><td>新名称中含有文件名不允许使用的字符 <code>/</code>。</td></tr>
       <tr><td>读取不到时间</td><td>使用「日期命名」时，系统读不到这个文件的时间。</td></tr>
     </table>
     <p>使用「查找与筛选」规则时，被选中的文件即使名称不变，状态也是「就绪」，这样可以对它们执行移动、拷贝或删除。</p>
-    <figure><img src="images/status.jpg" alt="状态示例：就绪、无变化和与其他结果重名" loading="lazy"><figcaption>状态示例：就绪、无变化和与其他结果重名</figcaption></figure>
-
   </section>
 
   <section id="actions">
@@ -273,17 +303,23 @@
       <tr><td>拷贝就绪</td><td>把就绪的文件拷贝到你选择的文件夹，原文件保留不动。</td></tr>
       <tr><td>移除就绪</td><td>把就绪的文件从列表中移除，不改动硬盘上的文件。</td></tr>
       <tr><td>移除选中</td><td>把你在列表中选中的文件从列表中移除，不改动硬盘上的文件。</td></tr>
-      <tr><td>重新加载</td><td>重新读取已添加的文件和文件夹，恢复被移除的条目。</td></tr>
     </table>
-    <p>窗口右下角的「开始重命名」和「撤销重命名」分别用于执行改名和恢复最近一次改名。</p>
+    <p>窗口右下角的「开始重命名」用于执行改名，「撤销重命名」用于恢复最近一次改名，可以连续点击逐步撤销。也可以在菜单栏选择「编辑 › 撤销重命名」，或按 <code>Command + Z</code>。</p>
     <p>「移动就绪」和「拷贝就绪」时，如果目标文件夹里已有同名文件，这些文件会被标为「目标目录已存在同名文件」，不会被处理。</p>
+    <p>菜单栏的「文件」菜单提供「添加文件…」（快捷键 <code>Command + O</code>）和「清空文件」。</p>
   </section>
 
   <section id="faq">
     <h2>常见问题</h2>
 
     <h3>重命名后后悔了怎么办？</h3>
-    <p>点击右下角的「撤销重命名」，文件会恢复成最近一次改名之前的名称。只能撤销最近一次的改名。</p>
+    <p>点击右下角的「撤销重命名」，文件会恢复成最近一次改名之前的名称。如果之前改过好几次，可以继续点击，一次撤销一步。</p>
+
+    <h3>关闭应用后，设置好的规则还在吗？</h3>
+    <p>默认不在。如果你希望下次打开应用时继续使用这次的规则链，可以在「设置…」中勾选「规则链」下方的「记住上次关闭时的规则链」。勾选后，应用关闭时会保存当前的规则链，下次启动时自动恢复。该设置默认关闭。</p>
+
+    <h3>升级应用后，之前记住的规则还能恢复吗？</h3>
+    <p>一般可以。新版本读取旧版本保存的规则时，缺少的设置项会自动使用默认值。如果个别规则与当前版本不兼容而无法恢复，应用启动时会提示有几条规则未能恢复，其余规则照常恢复。</p>
 
     <h3>被「删除就绪」删除的文件还能找回吗？</h3>
     <p>可以。删除只是把文件移到废纸篓，并没有彻底删除，打开废纸篓即可还原。</p>
@@ -291,17 +327,23 @@
     <h3>为什么有些文件显示「无变化」？</h3>
     <p>规则对它不起作用，它的名称不会改变。这是正常现象，这些文件不会被处理。</p>
 
+    <h3>为什么有些照片显示「缺少拍摄信息」？</h3>
+    <p>这个文件里没有拍摄时间、相机型号等信息。截图、下载的图片和被处理过的图片常常没有拍摄信息。这些文件会保持原名。</p>
+
     <h3>为什么提示「与其他结果重名」？</h3>
-    <p>两个文件改名后的名称完全相同。使用「排序编号」或「日期命名」通常可以避免这个问题。</p>
+    <p>两个文件改名后的名称完全相同。使用「排序编号」通常可以避免这个问题。</p>
 
     <h3>拖进来的文件夹为什么没有出现在列表里？</h3>
     <p>添加文件夹时，进入列表的是文件夹里面的内容。如果想让文件夹里的子文件夹也进入列表，请勾选「改名对目录生效」。</p>
 
     <h3>如何切换语言或外观？</h3>
-    <p>在菜单栏点击「NameComb」，选择「设置…」，或者按 <code>Command + ,</code>。在设置面板的「语言」中可以选择简体中文、繁体中文或 English，在「外观」中可以选择浅色模式、深色模式或跟随系统。修改后立即生效。</p>
+    <p>在菜单栏点击「NameComb」，选择「设置…」，或者按 <code>Command + ,</code>。在设置面板的「语言」中可以选择简体中文或 English，在「外观」中可以选择浅色模式、深色模式或跟随系统。修改后立即生效。</p>
 
     <h3>应用可以访问我电脑上的哪些文件？</h3>
     <p>只有你主动添加或拖入的文件和文件夹。应用运行在 macOS 的沙盒中，无法读取其它文件，也不会连接网络。</p>
+
+    <h3>遇到问题或有功能建议，如何反馈？</h3>
+    <p>在菜单栏选择「帮助 › 帮助与反馈」，可以打开本支持页面。也可以直接发邮件联系我们。</p>
   </section>
 
   <section>
@@ -313,31 +355,37 @@
 
   <section lang="en">
     <h2>English</h2>
-    <p>NameComb is a batch file renaming app for Mac. Add files or folders, pick a rule, and the list immediately shows the new name of every file. Nothing is changed until you click <code>开始重命名</code> (Start Renaming).</p>
+    <p>NameComb is a batch file renaming app for Mac. Add files or folders, add one or more rules to form a rule chain, and the list immediately shows the new name of every file with the changed parts highlighted. Nothing is changed until you click <code>开始重命名</code> (Start Renaming).</p>
 
     <h3>Rules</h3>
+    <p>Up to 3 rules can be combined and are applied from top to bottom. Drag a rule card to change its order.</p>
     <table>
       <tr><th>Rule</th><th>What it does</th></tr>
-      <tr><td>排序编号 (Numbering)</td><td>Numbers the files in order, e.g. <code>Photo-001.jpg</code>. Set a prefix, a suffix, the starting number, the digit count and the sort order.</td></tr>
-      <tr><td>日期命名 (Date naming)</td><td>Names files by their creation or modification date, e.g. <code>20261210_143025.jpg</code>.</td></tr>
+      <tr><td>查找与筛选 (Filter)</td><td>Selects files by name, type or folder so you can move, copy or delete them together. Regular expressions are supported.</td></tr>
+      <tr><td>匹配替换 (Find and replace)</td><td>Replaces text in names, with plain text or regular expressions. You can keep several replacements and import them from an Excel or CSV file.</td></tr>
       <tr><td>加减前后缀 (Prefix and suffix)</td><td>Adds text to the start or end of names, or removes characters from the start or end.</td></tr>
-      <tr><td>匹配替换 (Find and replace)</td><td>Replaces text in names. You can import a list of replacements from an Excel or CSV file.</td></tr>
       <tr><td>字母大小写 (Letter case)</td><td>Converts names to lowercase, UPPERCASE, Capitalized Words or First letter capital.</td></tr>
       <tr><td>字符清理 (Clean up characters)</td><td>Removes spaces, digits, emoji and other unwanted characters.</td></tr>
-      <tr><td>更改后缀 (Change extension)</td><td>Changes the file extension.</td></tr>
-      <tr><td>查找与筛选 (Filter)</td><td>Selects files by name or type so you can move, copy or delete them together.</td></tr>
+      <tr><td>指定位置插入 (Insert)</td><td>Inserts text at a given position in the name.</td></tr>
+      <tr><td>指定区间替换 (Replace a range)</td><td>Replaces the characters between two positions with other text.</td></tr>
+      <tr><td>日期命名 (Date naming)</td><td>Names files by their creation, modification or capture date, e.g. <code>20261210_143025.jpg</code>.</td></tr>
+      <tr><td>排序编号 (Numbering)</td><td>Numbers the files in order, e.g. <code>Photo-001.jpg</code>. Sort by name, size, dates or the number of pixels.</td></tr>
+      <tr><td>EXIF 信息命名 (EXIF naming)</td><td>Names photos by their shooting information, such as the capture date and camera model, e.g. <code>20261210_093025_iPhone 15.heic</code>.</td></tr>
+      <tr><td>更改文件名后缀 (Change extension)</td><td>Changes the file extension.</td></tr>
     </table>
-    <p>One rule is used at a time. Choosing a different rule replaces the current one.</p>
+    <p>Only one of Numbering, Date naming and EXIF naming can be added, and it is always placed first. Change extension can also be added only once.</p>
 
     <h3>Other features</h3>
     <ul>
-      <li><strong>Preview first:</strong> the list shows the current name, the new name and a status for every file.</li>
-      <li><strong>Undo:</strong> click <code>撤销重命名</code> (Undo Rename) to restore the names from the last rename.</li>
+      <li><strong>Preview first:</strong> the list shows the current name, the new name and a status for every file. Changed parts of the new name are highlighted.</li>
+      <li><strong>Filter and sort:</strong> show only ready, conflicting, filtered or unchanged files, and double-click a column header to sort by it.</li>
+      <li><strong>Undo:</strong> click <code>撤销重命名</code> (Undo Rename) or press <code>Command + Z</code> to restore the names from the last rename. You can undo several times, one step at a time.</li>
       <li><strong>Conflict detection:</strong> files that would end up with a duplicate or occupied name are marked and left untouched.</li>
       <li><strong>Move, copy or delete:</strong> the buttons above the list act on files marked <code>就绪</code> (ready). <code>删除就绪</code> moves files to the Trash, so they can be restored.</li>
       <li><strong>Files and folders:</strong> add files and folders as many times as you like. Folders inside the folders you add can also be renamed (<code>改名对目录生效</code>), and files in all nested subfolders can be loaded (<code>加载子目录文件</code>).</li>
+      <li><strong>Remember your rules:</strong> the setting <code>记住上次关闭时的规则链</code> restores your rule chain the next time you open the app. It is off by default.</li>
       <li><strong>Private:</strong> the app does not connect to the internet and only accesses the files you choose. See the <a href="privacy.html">Privacy Policy</a>.</li>
-      <li><strong>Languages and appearance:</strong> Simplified Chinese, Traditional Chinese and English, with Light, Dark and automatic appearances.</li>
+      <li><strong>Languages and appearance:</strong> Simplified Chinese and English, with Light, Dark and automatic appearances.</li>
     </ul>
     <p>Requires macOS 14 or later on a Mac with Apple silicon.</p>
 
